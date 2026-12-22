@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>doit.</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="popup-page">
+  <header class="topbar">
+    <div class="brand"><img class="brand-logo" src="icons/doit.svg" alt=""><h1>doit.</h1></div>
+    <details id="sourcesSection" class="sources-menu" hidden>
+      <summary>Pages visited <span id="sourcesCount"></span></summary>
+      <ol id="sources" class="sources"></ol>
+    </details>
+    <button class="icon-button" id="settingsButton" type="button" title="Settings" aria-label="Settings" aria-expanded="false">&#9881;</button>
+  </header>
+  <div id="chatView" class="chat-view">
+    <main class="chat-main">
+      <div id="chatMessages" class="chat-messages">
+        <div id="chatTranscript" class="chat-transcript" role="log" aria-live="polite" aria-relevant="additions text">
+          <div class="chat-message assistant">
+            <span class="message-author">doit.</span>
+            <div class="message-bubble">Tell me what you want to find or do. I can use visible same-site controls, search, scroll, and complete eligible ordinary forms when you explicitly ask. I'll check the page after each action and report what I can verify.</div>
+          </div>
+        </div>
+
+        <section id="proposalSection" class="proposal" hidden aria-live="polite">
+          <p class="eyebrow" id="proposalType">SUGGESTED STEP</p>
+          <h2 id="proposalTitle"></h2>
+          <p id="proposalReason"></p>
+          <p id="proposalDetail" class="proposal-detail" hidden></p>
+          <button id="approveButton" class="primary-button" type="button"></button>
+        </section>
+
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Ready when you are.</p>
+    </main>
+    <footer class="chat-composer">
+      <div class="composer-row">
+        <div class="composer-input-group">
+          <textarea id="taskInput" rows="2" placeholder="Message doit..."></textarea>
+          <button id="micButton" class="mic-button" type="button" aria-label="Start voice input" aria-pressed="false" title="Voice input uses browser speech recognition; audio may be processed by its speech service.">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <main id="settingsView" class="settings-view" hidden>
+    <div class="settings-main">
+      <p class="eyebrow">MODEL CONNECTION</p>
+      <p class="intro">Choose a compatible chat model. Settings stay in this browser profile.</p>
+      <form id="settingsForm">
+        <label class="field-label" for="provider">Provider</label>
+        <select id="provider">
+          <option value="ollama">Ollama on this device</option>
+          <option value="openai-compatible">OpenAI-compatible API</option>
+        </select>
+        <label class="field-label spaced" for="baseUrl">Endpoint URL</label>
+        <input id="baseUrl" type="url" required autocomplete="url" spellcheck="false">
+        <label class="field-label spaced" for="model">Model name</label>
+        <input id="model" type="text" required autocomplete="off" placeholder="For example, the model name installed in Ollama">
+        <div id="apiKeyField">
+          <label class="field-label spaced" for="apiKey">API key</label>
+          <input id="apiKey" type="password" autocomplete="off" placeholder="Stored locally in this browser profile">
+        </div>
+        <p id="providerHint" class="hint"></p>
+        <button class="primary-button" type="submit">Save and allow endpoint</button>
+      </form>
+      <p id="settingsStatus" class="status" role="status" aria-live="polite"></p>
+      <button id="clearSettingsButton" class="danger-button" type="button">Delete saved model settings</button>
+      <section class="settings-group" aria-labelledby="privacyHeading">
+        <h2 id="privacyHeading" class="section-title">Session privacy</h2>
+        <label class="consent-row settings-consent-row">
+          <input id="pageConsent" type="checkbox" checked disabled>
+          <span>Allow visible page content, link destinations, and safe form details until this session ends. Uncheck to revoke; field values stay local.</span>
+        </label>
+      </section>
+      <section class="settings-group" aria-labelledby="conversationLogsHeading">
+        <h2 id="conversationLogsHeading" class="section-title">Conversation logs</h2>
+        <p class="intro">The latest 100 conversations are stored in this browser profile. Logs include chat, proposed actions, outcomes, and errors; they don't capture page snapshots or form values. Anything typed or included in chat may still be logged. Long entries are shortened.</p>
+        <div class="conversation-log-actions">
+          <button id="exportConversationLogsButton" class="primary-button" type="button">Export logs</button>
+          <button id="clearConversationLogsButton" class="danger-button" type="button">Clear logs</button>
+        </div>
+        <p id="conversationLogStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="settings-group" aria-labelledby="displayHeading">
+        <h2 id="displayHeading" class="section-title">Display</h2>
+        <p class="intro">Choose how doit opens. The browser's side panel can be resized by dragging its edge.</p>
+        <form id="displaySettingsForm">
+          <label class="field-label" for="displayMode">Open as</label>
+          <select id="displayMode">
+            <option value="popup">Popup</option>
+            <option value="sidepanel">Side panel</option>
+          </select>
+          <label class="field-label spaced" for="popupWidth">Popup width: <output id="popupWidthValue">380 px</output></label>
+          <input id="popupWidth" type="range" min="320" max="720" step="20" value="380">
+          <p class="hint">The width setting applies when doit is opened as a popup.</p>
+          <button class="primary-button" type="submit">Save display settings</button>
+        </form>
+        <p id="displayStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+      <p class="privacy-note">Remote API requests include the task, visible page content and link destinations, and safe form details. Field values are kept local. Voice input uses browser speech recognition; audio may be processed by its speech service. Use Ollama for local inference; its server still receives page content on localhost. A saved API key is not a shared secret store and may be accessible to software running in your browser profile.</p>
+    </div>
+  </main>
+  <script src="popup.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

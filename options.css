@@ -1,0 +1,13 @@
+.settings-main form { display: grid; }
+.settings-main input:not([type="checkbox"]), .settings-main select { min-height: 40px; padding: 9px 10px; font-size: 13px; }
+.spaced { margin-top: 16px; }
+.hint { margin: 9px 0 19px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.danger-button { margin-top: 5px; padding: 8px 0; border: 0; color: var(--coral); background: transparent; font: 600 12px "DM Sans", sans-serif; cursor: pointer; }
+.conversation-log-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.conversation-log-actions .danger-button { margin: 0; }
+.settings-main .status { min-height: 20px; margin: 12px 0; }
+.settings-group { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+.settings-group form { display: grid; }
+.settings-group input[type="range"] { width: 100%; min-height: 0; padding: 0; border: 0; background: transparent; box-shadow: none; accent-color: var(--green); }
+.settings-group input[type="range"]:focus { box-shadow: none; }
+.settings-group output { color: var(--muted); font: 500 12px "DM Sans", sans-serif; }
