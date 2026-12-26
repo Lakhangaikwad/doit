@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microphone access · doit.</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="microphone.css">
+  <script src="microphone.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="brand"><img class="brand-logo" src="icons/doit.svg" alt="">doit.</div>
+    <div class="mic-icon" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+        <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path>
+      </svg>
+    </div>
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <h1 id="heading">Enable voice input</h1>
+      <p class="intro" id="message">Choose Allow when your browser asks. This check turns the mic on briefly and releases it right away.</p>
+    </div>
+    <div id="help" hidden>
+      <p>In Chrome, let sites ask for microphone access. If doit is blocked, remove its block or change it to Allow.</p>
+      <p id="systemHelp"></p>
+      <button class="text-button" id="settings" type="button">Open microphone settings ↗</button>
+    </div>
+    <button class="primary-button" id="allow" type="button">Allow microphone</button>
+    <button class="primary-button" id="done" type="button" hidden>Done</button>
+    <button class="text-button" type="button" id="openTab" hidden>No prompt? Open setup in a tab ↗</button>
+    <p class="privacy-note">When you dictate a task, your browser may process the audio through its speech service. doit sends the transcript as your request.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+body { display: grid; min-height: 100vh; place-items: center; }
+main { width: min(100%, 436px); padding: 24px 28px; text-align: center; }
+.brand { justify-content: center; font-weight: 700; font-size: 19px; }
+.mic-icon { display: grid; place-items: center; margin: 24px auto 14px; width: 56px; height: 56px; border-radius: 50%; color: var(--green-dark); background: #343e25; }
+h1 { font-size: 22px; line-height: 1.2; }
+.intro { margin: 10px 0 18px; }
+.primary-button { width: 100%; min-height: 42px; font-size: 14px; }
+.text-button { margin-top: 12px; padding: 4px; background: transparent; color: var(--green-dark); border: none; font: 600 12px system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#help { border-left: 3px solid var(--green); margin: 0 0 16px; padding: 12px 14px; background: var(--surface); text-align: left; font-size: 12px; line-height: 1.5; }
+#help p { margin: 0 0 8px; }
+#help .text-button { padding: 0; margin: 0; }
+.privacy-note { margin-top: 18px; font-size: 11px; }
+body:has(#help:not([hidden])) .mic-icon { display: none; }
+body:has(#help:not([hidden])) h1 { margin-top: 16px; }
