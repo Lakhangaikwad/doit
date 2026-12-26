@@ -7,107 +7,248 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="options.css">
 </head>
-<body class="sidepanel-page">
+<body class="sidepanel-page assistant-page">
   <header class="topbar">
     <div class="brand"><img class="brand-logo" src="icons/doit.svg" alt=""><h1>doit.</h1></div>
-    <details id="sourcesSection" class="sources-menu" hidden>
-      <summary>Pages visited <span id="sourcesCount"></span></summary>
-      <ol id="sources" class="sources"></ol>
-    </details>
-    <button class="icon-button" id="settingsButton" type="button" title="Settings" aria-label="Settings" aria-expanded="false">&#9881;</button>
+    <span class="tab-name" id="tabName">Current tab</span>
+    <button class="icon-button" id="newTaskButton" type="button" title="New task" aria-label="New task" hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8M17 3l4 4-10 10-5 1 1-5z"/></svg>
+    </button>
+    <button class="icon-button" id="floatButton" type="button" title="Open floating window" aria-label="Open floating window">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><rect x="11" y="11" width="7" height="6" rx="1" fill="currentColor"/></svg>
+    </button>
+    <button class="icon-button" id="minimizeButton" type="button" title="Minimize window" aria-label="Minimize window" hidden>
+      <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+    </button>
+    <button class="icon-button" id="settingsButton" type="button" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settingsView">
+      <svg class="settings-icon" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+      <svg class="back-icon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    </button>
   </header>
   <div id="chatView" class="chat-view">
-    <main class="chat-main">
+    <section class="welcome" id="welcome">
+      <div class="welcome-title">
+        <svg class="ribbon" viewBox="0 0 300 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="spectrum">
+              <stop stop-color="#94f7fa" stop-opacity="0"/>
+              <stop offset=".18" stop-color="#86e8d8"/>
+              <stop offset=".5" stop-color="#bcf676"/>
+              <stop offset=".8" stop-color="#faeb77"/>
+              <stop offset="1" stop-color="#d8f36c" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h2>What can I help with?</h2>
+        <p>Type or speak. I can take action<br>or show you where to click.</p>
+      </div>
+      <div class="quick-actions" aria-label="Try a request">
+        <button type="button" data-prompt="Summarize this page in three short bullet points.">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h6M4 20h5M17 12l1.4 3.6L22 17l-3.6 1.4L17 22l-1.4-3.6L12 17l3.6-1.4z"/></svg>
+          Summarize<span> this page</span>
+        </button>
+        <button type="button" data-prompt="Find "><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>Find<span> something here</span></button>
+        <button type="button" data-prompt="Show me where to " data-guide="true">
+          <svg viewBox="0 0 24 24"><path d="M14 4a8 8 0 1 0 5 6M11 13 21 3m-5 0h5v5"/></svg>
+          Show me<span> where to click</span>
+        </button>
+      </div>
+    </section>
+    <main class="chat-main" id="chatMain" hidden>
+      <div class="activity-header">
+        <button id="activityButton" type="button" aria-expanded="false" aria-controls="chatTranscript">
+          <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <span id="activityCount">Activity</span>
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <details id="sourcesSection" class="sources-menu" hidden>
+          <summary>Pages visited <span id="sourcesCount"></span></summary>
+          <ol id="sources" class="sources"></ol>
+        </details>
+      </div>
+      <div id="taskUsage" class="task-usage" hidden></div>
       <div id="chatMessages" class="chat-messages">
-        <div id="chatTranscript" class="chat-transcript" role="log" aria-live="polite" aria-relevant="additions text">
-          <div class="chat-message assistant">
-            <span class="message-author">doit.</span>
-            <div class="message-bubble">Tell me what you want to find or do. I can use visible same-site controls, search, scroll, and complete eligible ordinary forms when you explicitly ask. I'll check the page after each action and report what I can verify.</div>
-          </div>
-        </div>
+        <div id="chatTranscript" class="chat-transcript" role="log" aria-live="polite" aria-relevant="additions text"></div>
         <section id="proposalSection" class="proposal" hidden aria-live="polite">
           <p class="eyebrow" id="proposalType">SUGGESTED STEP</p>
           <h2 id="proposalTitle"></h2>
           <p id="proposalReason"></p>
           <p id="proposalDetail" class="proposal-detail" hidden></p>
           <button id="approveButton" class="primary-button" type="button"></button>
+          <button id="dismissProposal" type="button">Skip</button>
         </section>
       </div>
-      <p id="status" class="status" role="status" aria-live="polite">Ready when you are.</p>
     </main>
+    <div class="live-row" id="liveRow" hidden>
+      <span class="indicator" aria-hidden="true"></span>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <button id="stopButton" class="stop-button" type="button" title="Stop (Esc)" hidden><span></span>Stop</button>
+      <button id="allowSiteButton" class="continue-button" type="button" hidden>Allow site</button>
+      <button id="continueButton" class="continue-button" type="button" hidden>Continue</button>
+    </div>
     <footer class="chat-composer">
-      <div class="composer-row">
-        <div class="composer-input-group">
-          <textarea id="taskInput" rows="2" placeholder="Message doit..."></textarea>
-          <button id="micButton" class="mic-button" type="button" aria-label="Start voice input" aria-pressed="false" title="Voice input uses browser speech recognition; audio may be processed by its speech service.">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path>
-            </svg>
+      <div class="composer-inner">
+        <div class="input-row">
+          <textarea id="taskInput" rows="1" aria-label="Your request" placeholder="What should I do on this page?"></textarea>
+          <div class="listening" aria-hidden="true"><div class="wave"></div></div>
+        </div>
+        <div class="composer-actions">
+          <div class="mode-switch" role="group" aria-label="Interaction mode">
+            <button id="actMode" aria-pressed="true" type="button" title="Perform the requested page actions">
+              <svg viewBox="0 0 24 24"><path d="m4 3 6 17 3-7 7-3z"/></svg>Do it
+            </button>
+            <button id="guideMode" aria-pressed="false" type="button" title="Point out a control without clicking it">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M3 12h4m10 0h4M12 3v4m0 10v4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Guide me
+            </button>
+          </div>
+          <button id="cancelVoice" class="icon-button" type="button" aria-label="Cancel voice input" title="Cancel voice input (Esc)" hidden>
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+          </button>
+          <button id="micButton" class="mic-button" type="button" aria-label="Start voice input" aria-pressed="false" title="Dictate and send a request">
+            <svg class="mic-icon" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
+            <svg class="mute-icon" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5a3 3 0 0 1 6 0v6M9 9v2a3 3 0 0 0 4 3M5 10v2a7 7 0 0 0 12 5M19 12v-2M12 19v3m-4 0h8"/></svg>
+            <svg class="check-icon" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+          </button>
+          <button type="button" id="sendButton" aria-label="Send request" title="Send request (Enter)" hidden>
+            <svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
           </button>
         </div>
+      </div>
+      <div class="composer-meta">
+        <button type="button" id="modelShortcut" class="model-shortcut" title="Open model settings">Set up a model</button>
+        <select id="modelSwitcher" aria-label="Active model" hidden></select>
+        <span id="shortcutHint">Enter to send</span>
       </div>
     </footer>
   </div>
   <main id="settingsView" class="settings-view" hidden>
-    <div class="settings-main">
-      <p class="eyebrow">MODEL CONNECTION</p>
-      <p class="intro">Choose a compatible chat model. Settings stay in this browser profile.</p>
+    <nav class="settings-nav" aria-label="Settings">
+      <button type="button" aria-controls="connectionPage" aria-pressed="true">Model</button>
+      <button type="button" aria-controls="controlsPage" aria-pressed="false">Controls</button>
+      <button type="button" aria-controls="privacyPage" aria-pressed="false">Privacy</button>
+    </nav>
+    <div class="settings-main" id="connectionPage">
+      <h2 class="eyebrow">Model connection</h2>
+      <p class="intro">Your chosen provider receives the task and page content. Settings are saved in this browser profile.</p>
       <form id="settingsForm">
         <label class="field-label" for="provider">Provider</label>
         <select id="provider">
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Claude (Anthropic)</option>
           <option value="ollama">Ollama on this device</option>
           <option value="openai-compatible">OpenAI-compatible API</option>
         </select>
-        <label class="field-label spaced" for="baseUrl">Endpoint URL</label>
-        <input id="baseUrl" type="url" required autocomplete="url" spellcheck="false">
-        <label class="field-label spaced" for="model">Model name</label>
-        <input id="model" type="text" required autocomplete="off" placeholder="For example, the model name installed in Ollama">
+        <div id="endpointField" hidden>
+          <label class="field-label spaced" for="baseUrl">Endpoint URL</label>
+          <input id="baseUrl" type="url" required autocomplete="off" spellcheck="false">
+        </div>
+        <div id="presetField">
+          <label class="field-label spaced" for="modelPreset">Model</label>
+          <select id="modelPreset"></select>
+        </div>
+        <div id="modelField" hidden>
+          <div class="key-label spaced">
+            <label class="field-label" for="model">Model ID</label>
+            <button type="button" id="findModels" hidden>Find installed models</button>
+          </div>
+          <select id="installedModels" aria-label="Installed Ollama models" hidden></select>
+          <input id="model" type="text" required autocomplete="off" spellcheck="false">
+        </div>
         <div id="apiKeyField">
-          <label class="field-label spaced" for="apiKey">API key</label>
-          <input id="apiKey" type="password" autocomplete="off" placeholder="Stored locally in this browser profile">
+          <div class="key-label spaced">
+            <label class="field-label" for="apiKey">API key</label>
+            <a id="apiKeyLink" target="_blank" rel="noopener noreferrer" hidden>Get API key ↗</a>
+          </div>
+          <input id="apiKey" type="password" autocomplete="off" spellcheck="false" required>
         </div>
         <p id="providerHint" class="hint"></p>
-        <button class="primary-button" type="submit">Save and allow endpoint</button>
+        <div class="connection-actions">
+          <button class="primary-button" id="saveConnection" type="submit">Save connection</button>
+          <button class="test-button" id="testConnection" type="button" disabled>Test connection</button>
+        </div>
+        <p id="testHint" class="hint">Testing sends a short prompt without page data. API charges may apply.</p>
       </form>
       <p id="settingsStatus" class="status" role="status" aria-live="polite"></p>
       <button id="clearSettingsButton" class="danger-button" type="button">Delete saved model settings</button>
+    </div>
+    <div class="settings-main" id="privacyPage" hidden>
       <section class="settings-group" aria-labelledby="privacyHeading">
         <h2 id="privacyHeading" class="section-title">Session privacy</h2>
         <label class="consent-row settings-consent-row">
           <input id="pageConsent" type="checkbox" checked disabled>
-          <span>Allow visible page content, link destinations, and safe form details until this session ends. Uncheck to revoke; field values stay local.</span>
+          <span>Allow visible page content, link destinations, and safe form details until this session ends. Uncheck to revoke access. Field values stay local.</span>
         </label>
       </section>
       <section class="settings-group" aria-labelledby="conversationLogsHeading">
         <h2 id="conversationLogsHeading" class="section-title">Conversation logs</h2>
-        <p class="intro">The latest 100 conversations are stored in this browser profile. Logs include chat, proposed actions, outcomes, and errors; they don't capture page snapshots or form values. Anything typed or included in chat may still be logged. Long entries are shortened.</p>
+        <p class="intro">The latest 100 conversations are stored in this browser profile. Logs include chat, proposed actions, outcomes, and errors. They don't capture page snapshots or form values. Anything typed or included in chat may still be logged. Long entries are shortened.</p>
         <div class="conversation-log-actions">
           <button id="exportConversationLogsButton" class="primary-button" type="button">Export logs</button>
           <button id="clearConversationLogsButton" class="danger-button" type="button">Clear logs</button>
         </div>
         <p id="conversationLogStatus" class="status" role="status" aria-live="polite"></p>
       </section>
+      <p class="privacy-note">Remote API requests include the task, visible page content and link destinations, and safe form details. Field values are kept local. Voice input uses browser speech recognition. Audio may be processed by its speech service. Use Ollama for local inference. Its server still receives page content on localhost. A saved API key is not a shared secret store and may be accessible to software running in your browser profile.</p>
+    </div>
+    <div class="settings-main" id="controlsPage" hidden>
       <section class="settings-group" aria-labelledby="displayHeading">
-        <h2 id="displayHeading" class="section-title">Display</h2>
-        <p class="intro">Choose how doit opens. The browser's side panel can be resized by dragging its edge.</p>
+        <h2 id="displayHeading" class="section-title">Display and voice</h2>
+        <p class="intro">A floating window stays linked to its original tab. Drag the title bar to move it.</p>
         <form id="displaySettingsForm">
           <label class="field-label" for="displayMode">Open as</label>
           <select id="displayMode">
             <option value="popup">Popup</option>
             <option value="sidepanel">Side panel</option>
+            <option value="floating">Floating window</option>
+          </select>
+          <label class="field-label spaced" for="voiceMode">Voice</label>
+          <select id="voiceMode">
+            <option value="handsfree">Hands-free: keep listening</option>
+            <option value="single">One request at a time</option>
+          </select>
+          <p class="hint">Hands-free keeps the microphone on until you turn it off or it hears nothing for about a minute.</p>
+          <label class="field-label" for="speechLanguage">Speech language</label>
+          <select id="speechLanguage">
+            <option value="browser">Browser language</option>
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">हिन्दी · Hindi</option>
+            <option value="mr-IN">मराठी · Marathi</option>
+            <option value="gu-IN">ગુજરાતી · Gujarati</option>
+            <option value="bn-IN">বাংলা · Bengali</option>
+            <option value="kn-IN">ಕನ್ನಡ · Kannada</option>
+            <option value="ml-IN">മലയാളം · Malayalam</option>
+            <option value="pa-IN">ਪੰਜਾਬੀ · Punjabi</option>
+            <option value="ta-IN">தமிழ் · Tamil</option>
+            <option value="te-IN">తెలుగు · Telugu</option>
+            <option value="ur-IN">اردو · Urdu</option>
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+          </select>
+          <label class="consent-row speech-device">
+            <input id="localSpeech" type="checkbox" aria-describedby="speechHint">
+            <span>Transcribe on this device only</span>
+          </label>
+          <p class="hint" id="speechHint" role="status">Browser speech recognition may process audio online. No speech API key is needed.</p>
+          <button class="test-button" id="installSpeech" type="button" hidden>Download language pack</button>
+          <label class="field-label" for="actionSpeed">Pointer speed</label>
+          <select id="actionSpeed">
+            <option value="deliberate">Deliberate</option>
+            <option value="balanced">Balanced</option>
+            <option value="fast">Fast</option>
           </select>
           <label class="field-label spaced" for="popupWidth">Popup width: <output id="popupWidthValue">380 px</output></label>
           <input id="popupWidth" type="range" min="320" max="720" step="20" value="380">
           <p class="hint">The width setting applies when doit is opened as a popup.</p>
-          <button class="primary-button" type="submit">Save display settings</button>
+          <button class="primary-button" type="submit">Save settings</button>
         </form>
         <p id="displayStatus" class="status" role="status" aria-live="polite"></p>
       </section>
-      <p class="privacy-note">Remote API requests include the task, visible page content and link destinations, and safe form details. Field values are kept local. Voice input uses browser speech recognition; audio may be processed by its speech service. Use Ollama for local inference; its server still receives page content on localhost. A saved API key is not a shared secret store and may be accessible to software running in your browser profile.</p>
     </div>
   </main>
+  <script src="choice-match.js"></script>
   <script src="popup.js"></script>
+  <script src="providers.js"></script>
   <script src="options.js"></script>
+  <script src="command-bar.js"></script>
 </body>
 </html>

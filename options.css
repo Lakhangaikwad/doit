@@ -1,13 +1,41 @@
-.settings-main form { display: grid; }
-.settings-main input:not([type="checkbox"]), .settings-main select { min-height: 40px; padding: 9px 10px; font-size: 13px; }
-.spaced { margin-top: 16px; }
-.hint { margin: 9px 0 19px; color: var(--muted); font-size: 11px; line-height: 1.5; }
-.danger-button { margin-top: 5px; padding: 8px 0; border: 0; color: var(--coral); background: transparent; font: 600 12px "DM Sans", sans-serif; cursor: pointer; }
+.settings-view { flex: 1; min-height: 0; overflow-y: auto; border-top: 1px solid var(--line); }
+.settings-main { width: min(100%, 620px); margin: 0 auto; padding: 16px 18px 24px; }
+.settings-main .eyebrow, .section-title { font-size: 16px; color: var(--ink); font-weight: 600; margin: 0 0 8px; letter-spacing: -.25px; }
+.settings-main form { display: grid; grid-template-columns: minmax(0, 1fr); }
+.field-label { display: block; color: #dadcde; font-size: 12px; font-weight: 550; margin: 0 0 6px; }
+.settings-main input:not([type="checkbox"]), .settings-main select { width: 100%; min-height: 38px; border: 1px solid #414446; background: var(--surface); border-radius: 10px; padding: 8px 11px; font-size: 13px; }
+.settings-main input:focus-visible, .settings-main select:focus-visible { outline: 1px solid var(--green); }
+.settings-main input::placeholder { color: #a8acaf; }
+.spaced { margin-top: 14px; }
+.hint { margin: 8px 0 16px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.danger-button { margin: 8px 0 0; padding: 5px 0; color: var(--coral); font-size: 12px; }
 .conversation-log-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .conversation-log-actions .danger-button { margin: 0; }
-.settings-main .status { min-height: 20px; margin: 12px 0; }
-.settings-group { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
-.settings-group form { display: grid; }
-.settings-group input[type="range"] { width: 100%; min-height: 0; padding: 0; border: 0; background: transparent; box-shadow: none; accent-color: var(--green); }
-.settings-group input[type="range"]:focus { box-shadow: none; }
-.settings-group output { color: var(--muted); font: 500 12px "DM Sans", sans-serif; }
+.settings-main .status:not(:empty) { margin-top: 10px; }
+.settings-group { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.consent-row { display: flex; gap: 9px; align-items: flex-start; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.settings-group input { margin: 2px 0; accent-color: var(--lime); }
+.settings-group input[type="range"] { min-height: 0; padding: 0; border: 0; background: transparent; }
+.settings-group output { color: var(--muted); font-size: 12px; }
+.connection-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.connection-actions button { min-height: 40px; padding: 8px 6px; font-size: 12px; font-weight: 600; }
+.test-button { border: 1px solid #535653; border-radius: 10px; color: var(--green); }
+.test-button:hover:enabled { background: var(--surface); border-color: var(--green); }
+.test-button:disabled { color: var(--muted); }
+#testHint { margin-bottom: 0; }
+#settingsStatus { color: var(--green); }
+#settingsStatus.is-error { color: var(--coral); }
+.key-label { display: flex; align-items: baseline; justify-content: space-between; }
+.key-label a { font-size: 11px; text-underline-offset: 2px; }
+.settings-nav { position: sticky; top: 0; z-index: 1; display: flex; gap: 4px; padding: 10px 16px; background: var(--paper); }
+.settings-nav button { flex: 1; border-radius: 9px; font-size: 12px; padding: 8px 0; font-weight: 550; color: var(--muted); }
+.settings-nav button:hover { background: var(--surface); }
+.settings-nav button[aria-pressed="true"] { color: var(--lime); background: #30362a; }
+.settings-main { padding-top: 8px; }
+.settings-group:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+.speech-device { margin-top: 10px; align-items: center; color: var(--ink); }
+#installSpeech { padding: 9px; font-size: 12px; margin: -4px 0 16px; }
+#displaySettingsForm { scroll-margin-bottom: 14px; }
+#findModels { font-size: 12px; color: var(--green); }
+#findModels:hover { text-decoration: underline; }
+#installedModels { margin-bottom: 8px; }
